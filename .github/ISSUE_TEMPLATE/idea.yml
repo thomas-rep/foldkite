@@ -1,0 +1,13 @@
+name: Idea / 建议
+description: Something you miss / 想要的功能
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: What are you trying to do? / 你想做什么？
+      description: Describe the situation rather than the solution. / 请描述使用场景。
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: How could Foldkite help? / Foldkite 可以怎么帮忙？

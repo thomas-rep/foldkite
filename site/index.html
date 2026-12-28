@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Foldkite: iPhone photos, straight to your Windows PC</title>
+<meta name="description" content="Send photos and files between an iPhone and a Windows PC over your own network. No cable, no account, no server in between.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="zh-CN" href="zh/">
+</head>
+<body>
+<header class="bar">
+  <a class="home" href="./"><img src="icon.png" alt="">Foldkite</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="https://github.com/thomas-rep/foldkite">Source code</a>
+  <a href="zh/" lang="zh-CN">简体中文</a>
+</header>
+<main>
+<div class="hero">
+  <h1>iPhone photos, straight to your Windows PC</h1>
+  <p class="lead">Foldkite sends photos, videos and files between an iPhone and a PC over your own Wi-Fi or a hotspot. No cable, no account, no server in between.</p>
+  <a class="get" href="https://github.com/thomas-rep/foldkite/releases/latest">Download for Windows</a>
+  <p class="note">Free and open source, for 64-bit Windows 10 and 11. The iPhone app is not on the App Store yet.</p>
+</div>
+<div class="finder"><i></i><i></i><i></i><i></i><picture><source srcset="window-dark.png" media="(prefers-color-scheme: dark)"><img src="window-light.png" width="2080" height="1440" alt="The Foldkite window on Windows with received photos"></picture></div>
+<section>
+  <ul class="facts">
+    <li><b>Original quality.</b> HEIC, RAW, Live Photos and videos arrive as they are, dated by when they were taken. The app can also convert HEIC to JPG.</li>
+    <li><b>Picks up where it stopped.</b> If the connection drops, a transfer continues by itself, and every file is verified before you see it.</li>
+    <li><b>Both ways.</b> Drop or paste a file into the window to send it to the iPhone. If the iPhone is away, it gets the file when you open the app. Texts and links go both ways, too.</li>
+    <li><b>From other apps, too.</b> In Photos, Files or your browser, tap Share and choose Foldkite, and it goes straight to the PC.</li>
+    <li><b>Encrypted between your devices.</b> The iPhone only talks to the PC whose code you scanned.</li>
+  </ul>
+</section>
+<section>
+  <h2>How to start</h2>
+  <ol>
+    <li>Download the zip, unpack it and run <b>Foldkite.exe</b>.</li>
+    <li>Connect the iPhone and the PC to the same Wi-Fi network.</li>
+    <li>Open Foldkite on the iPhone and scan the code on the PC. You only do this once.</li>
+  </ol>
+  <p class="note">You use an AI assistant that can run commands on your PC? Give it this sentence:</p>
+  <p class="say">Install Foldkite on this Windows PC. Follow <a href="https://github.com/thomas-rep/foldkite/blob/main/INSTALL.md">https://github.com/thomas-rep/foldkite/blob/main/INSTALL.md</a></p>
+</section>
+<section id="help">
+  <h2>Questions</h2>
+  <details><summary>Windows warns about an unknown publisher</summary><p>The program is not signed yet. Make sure that you downloaded it from the link on this page, then choose “More info” and “Run anyway”.</p></details>
+  <details><summary>The iPhone does not find the PC</summary><p>Foldkite has to be running on the PC, and both have to be on the same Wi-Fi. If the firewall asks, allow private networks. Guest networks often keep devices apart; use a hotspot then.</p></details>
+  <details><summary>Transfers are slow</summary><p>The Wi-Fi sets the pace. Use a 5 GHz network, stay close to the router, and connect the PC to the router with a cable if you can.</p></details>
+  <details><summary>Can I leave the app during a transfer?</summary><p>For many photos, keep Foldkite open until the transfer has finished; the screen stays on by itself. If you leave the app, iOS 17 and 18 pause the transfer after about 30 seconds, while iOS 26 and later may let it continue. A paused transfer goes on when you open Foldkite again.</p></details>
+  <details><summary>Where are my photos?</summary><p>In the folder Foldkite inside your user folder, sorted by month. “Open folder” in the window takes you there, and “Settings” → “Save to” changes the place.</p></details>
+  <details><summary>How do I remove Foldkite?</summary><p>Switch off “Start with Windows”, quit the program from the notification area and delete Foldkite.exe. Its settings are in %AppData%\Foldkite. Your photos stay where they are.</p></details>
+  <p class="note">Something else? Write to <a href="mailto:thomas.lane7788@gmail.com">thomas.lane7788@gmail.com</a>.</p>
+</section>
+</main>
+<footer><span>© 2026 Thomas Lane</span><a href="mailto:thomas.lane7788@gmail.com">Contact</a><a href="privacy.html">Privacy</a></footer>
+</body>
+</html>

@@ -1,0 +1,92 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: The tag is the version the program knows
+        if: startsWith(github.ref, 'refs/tags/')
+        run: grep -qE "^\s+version +?= \"${GITHUB_REF_NAME#v}\"" startup.go
+      - name: Format
+        run: test -z "$(gofmt -l .)"
+      - name: Vet
+        run: go vet ./... && GOOS=windows go vet ./...
+      - name: Test
+        run: go test -race ./...
+      - name: Staticcheck
+        run: |
+          go install honnef.co/go/tools/cmd/staticcheck@v0.8.2
+          staticcheck ./...
+          GOOS=windows staticcheck ./...
+      - name: Known vulnerabilities
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+          GOOS=windows govulncheck ./...
+      - name: Build
+        env:
+          GOOS: windows
+          GOARCH: amd64
+          CGO_ENABLED: "0"
+        run: go build -trimpath -ldflags="-s -w -H windowsgui" -o Foldkite.exe .
+      - name: Package
+        run: |
+          zip Foldkite-windows-x64.zip Foldkite.exe CHANGELOG.md LICENSE THIRD-PARTY-LICENSES.txt README.md README.zh-CN.md
+          sha256sum Foldkite-windows-x64.zip > Foldkite-windows-x64.zip.sha256
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Foldkite-windows-x64
+          path: Foldkite-windows-x64.zip*
+
+  # The parts specific to Windows, on Windows.
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: go test ./...
+      - name: Install, update and remove, as INSTALL.md describes
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          go build -trimpath -ldflags="-s -w -H windowsgui" -o Foldkite.exe .
+          Compress-Archive Foldkite.exe, CHANGELOG.md, LICENSE, THIRD-PARTY-LICENSES.txt, README.md, README.zh-CN.md test.zip
+          $folder = "$env:LOCALAPPDATA\Programs\Foldkite"
+          .\install.ps1 -Zip test.zip -NoStart
+          Start-Process "$folder\Foldkite.exe" -ArgumentList '-no-browser'
+          Start-Sleep 5
+          Get-NetTCPConnection -State Listen -LocalPort 53530, 53531 | Out-Null
+          .\install.ps1 -Zip test.zip -NoStart # over the running program
+          if (Get-Process Foldkite -ErrorAction SilentlyContinue) { throw 'the old version is still running' }
+          .\install.ps1 -Uninstall
+          if (Test-Path $folder) { throw 'not removed' }
+          if (-not (Test-Path "$env:APPDATA\Foldkite\config.json")) { throw 'the pairing is gone' }
+
+  # A version tag prepares a draft; it becomes public when published by hand.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: Foldkite-windows-x64
+      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --generate-notes Foldkite-windows-x64.zip*
+        env:
+          GH_TOKEN: ${{ github.token }}

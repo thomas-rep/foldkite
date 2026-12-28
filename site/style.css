@@ -1,0 +1,51 @@
+/* The same colours as the program, see internal/web/static/style.css. */
+:root { color-scheme: light dark; --base: #f2f3f6; --sheet: #fff; --ink: #15181e; --ink-2: #5b616d; --line: #dfe2e8; --blue: #155fd4; --on-blue: #fff; }
+@media (prefers-color-scheme: dark) { :root { --base: #1f2023; --sheet: #2a2b2f; --ink: #f1f2f4; --ink-2: #a5a9b2; --line: #3b3d43; --blue: #70a9ff; --on-blue: #10151f; } }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--base); color: var(--ink); font: 17px/1.6 "Segoe UI Variable Text", "Segoe UI", -apple-system, "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", sans-serif; }
+a { color: var(--blue); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+.bar, main, footer { width: min(1080px, 100% - 48px); margin-inline: auto; }
+.bar { display: flex; align-items: center; gap: 24px; padding: 22px 0; font-size: 15px; }
+.bar a { color: inherit; text-decoration: none; }
+.bar a:hover { color: var(--blue); }
+.bar .home { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; margin-right: auto; }
+.bar img { width: 30px; height: 30px; }
+h1 { font-size: clamp(34px, 5.4vw, 58px); line-height: 1.1; letter-spacing: -.02em; font-weight: 650; max-width: 15em; text-wrap: balance; }
+h1 span { display: inline-block; }
+:lang(zh) h1 { letter-spacing: 0; line-height: 1.22; }
+.lead { font-size: 20px; color: var(--ink-2); max-width: 34em; margin: 20px 0 28px; }
+.hero { padding: 48px 0 0; }
+.get { display: inline-block; background: var(--blue); color: var(--on-blue); padding: 11px 22px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+.get:hover { filter: brightness(1.08); }
+.note { color: var(--ink-2); font-size: 15px; margin-top: 14px; max-width: 40em; }
+/* The corners around the QR code in the program */
+.finder { position: relative; margin: 56px 0 88px; padding: 26px; }
+.finder i { position: absolute; width: 52px; height: 52px; border: 5px solid var(--blue); }
+.finder i:nth-of-type(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 26px; }
+.finder i:nth-of-type(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 26px; }
+.finder i:nth-of-type(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 26px; }
+.finder i:nth-of-type(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 26px; }
+.finder img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+h2 { font-size: 28px; line-height: 1.25; font-weight: 650; margin-bottom: 18px; }
+section { margin-bottom: 72px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 28px 48px; padding: 0; list-style: none; }
+.facts b { display: block; }
+.facts li, .text p, .text li, details p { color: var(--ink-2); }
+.facts b, .text b { color: var(--ink); }
+ol { padding-left: 1.3em; max-width: 44em; }
+ol li { padding: 4px 0 4px 6px; }
+ol li::marker { color: var(--blue); font-weight: 600; }
+/* A sentence to copy: one click selects all of it. */
+.say { max-width: 46em; margin-top: 10px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); overflow-wrap: anywhere; user-select: all; }
+details { border-top: 1px solid var(--line); max-width: 46em; }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { padding: 14px 0; font-weight: 600; cursor: pointer; }
+details p { padding: 0 0 16px; }
+.text { max-width: 42em; padding: 40px 0 24px; }
+.text h1 { font-size: 40px; margin-bottom: 10px; }
+.text h2 { font-size: 21px; margin: 32px 0 6px; }
+.text p + p { margin-top: 10px; }
+footer { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 15px; }
+footer span { margin-right: auto; }
+@media (max-width: 600px) { .finder { padding: 12px; margin: 40px 0 64px; } .finder i { width: 34px; height: 34px; border-width: 4px; } .finder i:nth-of-type(1) { border-top-left-radius: 18px; } .finder i:nth-of-type(2) { border-top-right-radius: 18px; } .finder i:nth-of-type(3) { border-bottom-left-radius: 18px; } .finder i:nth-of-type(4) { border-bottom-right-radius: 18px; } .bar { gap: 16px; } .hero { padding-top: 24px; } }
